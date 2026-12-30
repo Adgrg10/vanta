@@ -26,6 +26,32 @@
   .hero-foot{letter-spacing:.06em;}
 }
 @media(prefers-reduced-motion:reduce){.hero-art{transition:none!important;}}
+
+/* VANTA / MOBILE ANAMORPHIC OPTICS */
+.hero{perspective:1400px;transform-style:preserve-3d}
+.hero-art{transform-style:preserve-3d;will-change:transform;isolation:isolate;box-shadow:0 45px 100px #000,0 0 55px #d5ff3630,0 0 130px #c12c9c25}
+.hero-art img{position:relative;z-index:1;transform:translateZ(34px) scale(1.035);filter:contrast(1.08) saturate(1.14);}
+.hero-art .anamorphic-beam{position:absolute;z-index:3;pointer-events:none;inset:-25% -50%;background:linear-gradient(112deg,transparent 39%,#d5ff3600 44%,#d5ff3670 49%,#fff9 50%,#d5ff3638 51%,transparent 57%);mix-blend-mode:screen;transform:translateZ(75px) rotate(-8deg);opacity:.7;animation:beamSweep 6s ease-in-out infinite}
+.hero-art .anamorphic-frame{position:absolute;z-index:4;inset:7%;border:1px solid #d5ff3670;box-shadow:inset 0 0 35px #d5ff361c,0 0 24px #d5ff3625;transform:translateZ(58px);pointer-events:none}
+.hero-art .anamorphic-frame:before,.hero-art .anamorphic-frame:after{content:'';position:absolute;left:50%;width:145%;height:1px;background:linear-gradient(90deg,transparent,#d5ff36aa,#fff,transparent);filter:drop-shadow(0 0 7px #d5ff36);transform:translateX(-50%)}
+.hero-art .anamorphic-frame:before{top:18%}.hero-art .anamorphic-frame:after{bottom:18%}
+.hero-art .edge-glow{position:absolute;z-index:2;inset:-2px;pointer-events:none;border:1px solid #d5ff3690;box-shadow:0 0 18px #d5ff3655,0 0 45px #c22b9a22;transform:translateZ(18px)}
+@keyframes beamSweep{0%,100%{translate:-12% 0;opacity:.28}50%{translate:12% 0;opacity:.85}}
+@media(max-width:700px){
+ .hero{height:auto;min-height:calc(100svh - 93px);max-height:none;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:26px;padding:54px 6% 78px;overflow:hidden;perspective:1000px;background:radial-gradient(ellipse at 50% 65%,#d5ff3620,transparent 48%),radial-gradient(ellipse at 50% 45%,#c12c9c18,transparent 68%),#080908}
+ .hero h1{font-size:clamp(76px,20vw,112px);margin:28px 0 18px;text-shadow:0 7px 0 #d5ff3610,0 18px 45px #000}
+ .hero-art{width:88%;max-width:460px;align-self:center;aspect-ratio:1/1;margin:8px 0 18px;transform:perspective(900px) rotateY(-13deg) rotateX(7deg) translateZ(35px);box-shadow:22px 28px 0 -12px #d5ff3622,42px 48px 0 -24px #c12c9a22,0 35px 80px #000,0 0 55px #d5ff3630}
+ .hero-art:before{inset:-17px;transform:translate(24px,20px) rotateY(8deg);border-color:#d5ff3680}
+ .hero-art:after{inset:-75px;background:radial-gradient(ellipse at 45% 50%,#d5ff362d,transparent 52%),radial-gradient(ellipse at 70% 70%,#c12c9a2d,transparent 58%);filter:blur(23px)}
+ .hero-art img{transform:translateZ(55px) scale(1.055)}
+ .hero-art .anamorphic-beam{inset:-35% -80%;opacity:.9;animation-duration:4.5s}
+ .hero-art .anamorphic-frame{inset:5%;transform:translateZ(78px) rotateY(-2deg)}
+ .hero-art .stamp{right:-28px;bottom:2px;width:78px;height:78px;font-size:8px;transform:translateZ(100px) rotate(14deg)}
+ .intro{font-size:13px;max-width:320px}
+ .hero-foot{bottom:17px;font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){.anamorphic-beam{animation:none}}
+
 </style></head><body><div class="ticker">WORLDWIDE SHIPPING · DROP 004 NOW LIVE · FREE SHIPPING OVER ₹4,999</div>
 <header><a class="logo" href="#">VANTA<i>.</i></a><nav><a href="#shop">SHOP ALL</a><a href="#shop" data-cat="OUTERWEAR">OUTERWEAR</a><a href="#shop" data-cat="ACCESSORIES">ESSENTIALS</a><a href="#story">OUR FREQUENCY</a></nav><div class="actions"><button id="searchOpen">⌕ SEARCH ↗</button><button id="savedToggle">♡ SAVED <span id="savedCount">0</span></button><button class="bag" id="bagOpen">BAG <b id="bagCount">0</b></button></div></header>
 <section class="hero"><div><p class="eyebrow">INDEPENDENT UNIFORM · EST. 2026</p><h1>DRESS<br>LIKE<br><em>NO ONE.</em></h1><p class="intro">A study in silhouette, texture and attitude. Objects for the ones who move differently. Built for the hours that matter.</p><a class="lime" href="#shop">EXPLORE THE DROP ↗</a></div><div class="hero-art"><img id="heroImage" alt="VANTA model tearing through a dark membrane and walking toward the camera"><button class="replay" type="button" onclick="replayHero()">↻ REPLAY ENTRANCE</button><div class="stamp">NOT MADE<br>TO BLEND<br>✳ VANTA 004</div></div><div class="hero-foot"><span>01 / 04 — THE NEW UNIFORM</span><a href="#shop">SCROLL TO DISCOVER ↓</a></div></section>
@@ -79,5 +105,9 @@ render();
  art.addEventListener('touchmove',e=>{if(!active)return;const t=e.touches[0],r=art.getBoundingClientRect();setTilt(Math.max(-.5,Math.min(.5,(t.clientX-r.left)/r.width-.5)),Math.max(-.5,Math.min(.5,(t.clientY-r.top)/r.height-.5)))},{passive:true});
  art.addEventListener('touchend',()=>{active=false;reset()},{passive:true});
 })();
+</script>
+
+<script>
+(()=>{const a=document.querySelector('.hero-art');if(!a)return;['anamorphic-frame','anamorphic-beam','edge-glow'].forEach(c=>{const e=document.createElement('span');e.className=c;a.appendChild(e)});})();
 </script>
 </body></html>
